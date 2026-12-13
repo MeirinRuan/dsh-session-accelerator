@@ -1,0 +1,4 @@
+- insert:
+    - id: session-accelerator
+      name: dsh-session-accelerator
+      config: {}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session list accelerator",
+    "description": "Speeds up repeated session lists with a local memory cache. External changes may lag by 15 seconds. No migration or uploads. Disable to restore native listing."
+  }
+}

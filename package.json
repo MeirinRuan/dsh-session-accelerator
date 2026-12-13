@@ -1,0 +1,17 @@
+{
+  "name": "dsh-session-accelerator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Short-lived, read-only session list acceleration for DeepSeek Harness",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "dsh": "0.3.0-alpha.1", "node": ">=22.16" },
+  "exports": {
+    ".": "./src/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["src", "cordis.patch.yml", "locale", "icon.svg", "docs", "CONTRIBUTING.md"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "scripts": { "test": "node --test", "bench": "node --expose-internals bench/catalog.js" }
+}
