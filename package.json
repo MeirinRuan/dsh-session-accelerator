@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-accelerator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Short-lived, read-only session list acceleration for DeepSeek Harness",
   "license": "MIT",

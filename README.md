@@ -21,6 +21,8 @@ Check the Host log for `Session accelerator active` after activation. `Session a
 
 ## Scope and limits
 
+On DSH 0.3.0-alpha.1 the plugin also compresses large title inputs, skill review windows and system sections in detached in-memory checkpoints. It checks on startup and every five minutes. Reading a value restores it, as does unloading the plugin. This leaves the JSON files unchanged and does not limit live session memory. The initial native load still happens before compression.
+
 - Only the Host controller's session list is accelerated. Direct persistence calls, search, transcript reads, startup scans in other services and rendering are unchanged. A full response still costs time proportional to its size.
 - The cache is in process memory and may include titles, paths and projection fields. It never writes a second history or sends telemetry. Added and removed sessions invalidate the snapshot. Changes made by another process can lag until the next refresh. Use native listing for strict cross-process freshness.
 - The plugin decorates an internal method on one controller instance, before DSH filters results for the caller. It does not edit DSH files. An incompatible or already decorated instance is left alone with a warning. Check compatibility again after upstream changes.

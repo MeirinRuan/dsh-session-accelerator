@@ -1,5 +1,6 @@
 import { addAbortListener } from 'node:events'
 import { scheduler } from 'node:timers/promises'
+import { compactHistory } from './history.js'
 
 export const name = 'session-accelerator'
 export const inject = ['sessionController', 'sessions']
@@ -8,6 +9,7 @@ const lifetime = 15_000
 // The native controller applies its caller-specific policy AFTER this operation.
 // Never memoize the response of the remote method itself.
 export function apply(ctx) {
+  if (ctx.get) ctx.effect(() => compactHistory(ctx), 'session-accelerator: history')
   const state = ctx.sessionController.listState
   if (typeof state?.list !== 'function' || typeof state.summaryFor !== 'function' ||
       Object.hasOwn(state, 'list') || !Object.isExtensible(state)) {

@@ -3,6 +3,31 @@ import { EventEmitter } from 'node:events'
 import { test } from 'node:test'
 import { setImmediate } from 'node:timers/promises'
 import { apply } from '../src/index.js'
+import { compactHistory } from '../src/history.js'
+
+test('cold checkpoints round-trip on read and unload without changing live rows', async () => {
+  const value = { text: '历史'.repeat(5000), number: -0 }
+  const row = () => ({ seq: 42, ver: 1, val: structuredClone(value) })
+  const cold = { rows: { titleInput: row(), systemSections: row(), title: row() } }
+  const live = { rows: { titleInput: row() } }
+  const records = new Map([['a', cold], ['b', live]])
+  const { promise, resolve, reject } = Promise.withResolvers()
+  const stop = compactHistory({
+    get: () => ({ table: { records } }), sessions: { get: id => id === 'b' },
+    logger: { info: resolve, warn: reject }
+  })
+  await promise
+  const getter = row => Object.getOwnPropertyDescriptor(row, 'val').get
+  assert.ok(getter(cold.rows.titleInput))
+  assert.equal(getter(live.rows.titleInput), undefined)
+  assert.equal(getter(cold.rows.title), undefined)
+  assert.deepEqual(structuredClone(cold.rows.titleInput), row())
+  assert.equal(getter(cold.rows.titleInput), undefined)
+  assert.ok(getter(cold.rows.systemSections))
+  stop()
+  assert.equal(getter(cold.rows.systemSections), undefined)
+  assert.deepEqual(cold.rows.systemSections, row())
+})
 
 function fixture(t, read) {
   const events = new EventEmitter()
